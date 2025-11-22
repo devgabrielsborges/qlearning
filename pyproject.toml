@@ -1,0 +1,19 @@
+[project]
+name = "qlearning"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "gymnasium>=1.2.2",
+    "imageio>=2.37.2",
+    "imageio-ffmpeg>=0.6.0",
+    "ipywidgets>=8.1.8",
+    "jupyter>=1.1.1",
+    "numpy>=2.3.5",
+    "pandas>=2.3.3",
+    "pygame>=2.6.1",
+    "pyglet>=2.1.11",
+    "pyvirtualdisplay>=3.0",
+    "tqdm>=4.67.1",
+]
