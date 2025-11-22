@@ -3,7 +3,7 @@ import numpy as np
 import gymnasium as gym
 import random
 import imageio
-from tqdm.auto import trange  # falls back to console bar if widgets missing
+from tqdm.auto import trange
 
 # %%
 env_id = "FrozenLake-v1"
@@ -11,9 +11,7 @@ env_kwargs = {"map_name": "4x4", "is_slippery": False}
 env = gym.make(env_id, **env_kwargs)
 
 print("Observation Space", env.observation_space)
-print(
-    "Sample observation", env.observation_space.sample()
-)  # display a random observation
+print("Sample observation", env.observation_space.sample())
 # %%
 print("Action Space Shape", env.action_space.n)
 print("Action Space Sample", env.action_space.sample())
@@ -77,7 +75,6 @@ def train(
         epsilon = min_epsilon + (max_epsilon - min_epsilon) * np.exp(
             -decay_rate * episode
         )
-        # Reset the environment (Gymnasium returns observation and info)
         state, _ = env.reset()
         step = 0
         done = False
@@ -93,11 +90,9 @@ def train(
                 reward + gamma * np.max(Qtable[new_state]) - Qtable[state][action]
             )
 
-            # If done, finish the episode
             if done:
                 break
 
-            # Our state is the new state
             state = new_state
     return Qtable
 
